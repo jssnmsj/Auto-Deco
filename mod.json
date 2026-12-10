@@ -1,0 +1,149 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "yourname.auto-decorate",
+	"name": "Auto Decorate",
+	"version": "v3.0.0",
+	"developer": "YourName",
+	"description": "Smart AI auto-decorator for blocks, spikes, and saws with custom object IDs, structure preview, and adjustable Move Triggers.",
+	"dependencies": {
+		"geode.node-ids": ">=v1.24.0"
+	},
+	"settings": {
+		"base-color-channel": {
+			"type": "int",
+			"name": "Base Color Channel",
+			"description": "Color channel ID for base block fills (1-999).",
+			"default": 1,
+			"min": 1,
+			"max": 999
+		},
+		"detail-color-channel": {
+			"type": "int",
+			"name": "Detail Color Channel",
+			"description": "Color channel ID for smart trims, inner patterns, and accents (1-999).",
+			"default": 3,
+			"min": 1,
+			"max": 999
+		},
+		"enable-glow": {
+			"type": "bool",
+			"name": "Enable Glow",
+			"description": "Toggle edge, core, spike, and saw glow on or off.",
+			"default": true
+		},
+		"glow-color-channel": {
+			"type": "int",
+			"name": "Glow Color Channel",
+			"description": "Color channel ID used for glow and hazard auras (1-999).",
+			"default": 2,
+			"min": 1,
+			"max": 999
+		},
+		"glow-layers": {
+			"type": "int",
+			"name": "Glow Intensity (Layers)",
+			"description": "Number of stacked glow passes on exposed edges (1-3).",
+			"default": 1,
+			"min": 1,
+			"max": 3
+		},
+		"smart-deco": {
+			"type": "bool",
+			"name": "Smart Deco",
+			"description": "Analyzes corners, edges, pillars, and spike/saw attachments to auto-align trims and connectors.",
+			"default": true
+		},
+		"custom-base-id": {
+			"type": "int",
+			"name": "Default Custom Base Object ID",
+			"description": "Set to a GD Object ID (e.g. 211, 1) to override the style's base block. 0 = use style preset.",
+			"default": 0,
+			"min": 0,
+			"max": 5000
+		},
+		"custom-detail-id": {
+			"type": "int",
+			"name": "Default Custom Detail Object ID",
+			"description": "Set to a GD Object ID (e.g. 1755, 1764) to override the style's inner detail. 0 = use style preset.",
+			"default": 0,
+			"min": 0,
+			"max": 5000
+		},
+		"custom-glow-id": {
+			"type": "int",
+			"name": "Default Custom Glow/Accent Object ID",
+			"description": "Set to a GD Object ID (e.g. 503, 504, 1765) to override edge glow/accents. 0 = use style preset.",
+			"default": 0,
+			"min": 0,
+			"max": 5000
+		},
+		"custom-saw-id": {
+			"type": "int",
+			"name": "Default Custom Saw Deco Object ID",
+			"description": "Set to a GD Object ID (e.g. 1705, 88, 504) for saw decoration rings. 0 = use style preset.",
+			"default": 0,
+			"min": 0,
+			"max": 5000
+		},
+		"move-mode": {
+			"type": "bool",
+			"name": "Move Mode",
+			"description": "Adds adjusted entrance Move Triggers to deco structures for dynamic gameplay without moving hitboxes.",
+			"default": true
+		},
+		"move-offset-x": {
+			"type": "int",
+			"name": "Move Trigger Offset X",
+			"description": "Horizontal slide distance in GD units (-300 to 300). 30 units = 1 block.",
+			"default": 0,
+			"min": -300,
+			"max": 300
+		},
+		"move-offset-y": {
+			"type": "int",
+			"name": "Move Trigger Offset Y",
+			"description": "Vertical slide distance in GD units (-300 to 300). Negative slides up from below; positive slides down.",
+			"default": -24,
+			"min": -300,
+			"max": 300
+		},
+		"move-duration-ms": {
+			"type": "int",
+			"name": "Move Trigger Duration (ms)",
+			"description": "Move animation time in milliseconds (e.g. 400 = 0.40s).",
+			"default": 400,
+			"min": 50,
+			"max": 3000
+		},
+		"move-easing": {
+			"type": "int",
+			"name": "Move Trigger Easing ID",
+			"description": "GD Easing ID: 0=None, 1=EaseInOut, 3=EaseOut, 6=ElasticOut, 9=BounceOut, 15=SineOut, 18=BackOut.",
+			"default": 15,
+			"min": 0,
+			"max": 18
+		},
+		"move-lead-blocks": {
+			"type": "int",
+			"name": "Move Trigger Lead Distance (Blocks)",
+			"description": "How many blocks ahead of the structure to place the Move Trigger (1-20).",
+			"default": 9,
+			"min": 1,
+			"max": 20
+		},
+		"move-start-group": {
+			"type": "int",
+			"name": "Move Mode Start Group ID",
+			"description": "First Group ID used by Move Mode triggers (increments per structure part).",
+			"default": 100,
+			"min": 1,
+			"max": 900
+		}
+	}
+}
