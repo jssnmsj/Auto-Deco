@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,8 +19,16 @@ jobs:
         with:
           target: Android64
 
-      - name: Upload .geode file
+      - name: Upload .geode Artifact
         uses: actions/upload-artifact@v4
         with:
           name: auto-decorate-android64
           path: ${{ steps.build.outputs.build-output }}
+
+      - name: Publish Direct .geode Download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v3.0.0-android
+          name: Auto Decorate v3.0.0 (Android64)
+          files: ${{ steps.build.outputs.build-output }}
+          fail_on_unmatched_files: false
